@@ -303,7 +303,7 @@
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="pro2">Up to 300 MB / file</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="pro3">Priority speed · glossary</span></li>
           </ul>
-          <button class="btn btn-primary" data-i18n="upgrade">Upgrade to Pro</button>
+          <button class="btn btn-primary" id="btn-pro" data-i18n="upgrade">Upgrade to Pro</button>
         </div>
         <div class="plan">
           <div class="pn" data-i18n="p_payg">Pay as you go</div>
@@ -313,7 +313,7 @@
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="payg2">Large files supported</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="payg3">Credits never expire</span></li>
           </ul>
-          <button class="btn plan-out" data-i18n="buy">Buy credits</button>
+          <button class="btn plan-out" id="btn-payg" data-i18n="buy">Buy credits</button>
         </div>
       </div>
     </div>
@@ -399,6 +399,35 @@
   $('dl').addEventListener('click',()=>{
     if(outBlob){const u=URL.createObjectURL(outBlob);const a=document.createElement('a');a.href=u;a.download=outName;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
     $('done').classList.add('hidden');$('rm').click();document.querySelector('.controls').classList.remove('hidden');$('go').parentElement.classList.remove('hidden')});
+</script>
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script>
+  /* ===== PADDLE CONFIG — fill these after your Paddle account is approved =====
+     PADDLE_TOKEN      : Paddle > Developer Tools > Authentication > client-side token
+     PADDLE_ENV        : "production" for live, "sandbox" for testing
+     PADDLE_PRO_PRICE  : Price ID of the Pro plan (starts with "pri_")
+     PADDLE_PAYG_PRICE : Price ID of the pay-as-you-go product (starts with "pri_")
+     Until these are filled, the buttons show a friendly "coming soon" message. */
+  const PADDLE_TOKEN = "";
+  const PADDLE_ENV = "production";
+  const PADDLE_PRO_PRICE = "";
+  const PADDLE_PAYG_PRICE = "";
+
+  function licenseId(){
+    let l=null; try{l=localStorage.getItem('license')}catch(e){}
+    if(!l){ l=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():('lic-'+Date.now()+'-'+Math.random().toString(16).slice(2)); try{localStorage.setItem('license',l)}catch(e){} }
+    return l;
+  }
+  if(PADDLE_TOKEN && window.Paddle){
+    try{ Paddle.Environment.set(PADDLE_ENV); Paddle.Initialize({ token: PADDLE_TOKEN }); }catch(e){}
+  }
+  function openCheckout(price){
+    if(!PADDLE_TOKEN || !price || !window.Paddle){ alert('Checkout is being set up — please check back soon.'); return; }
+    try{ Paddle.Checkout.open({ items:[{ priceId: price, quantity: 1 }], customData:{ license: licenseId() } }); }
+    catch(e){ alert('Could not open checkout. Please try again.'); }
+  }
+  var _pro=document.getElementById('btn-pro'); if(_pro) _pro.addEventListener('click',function(){openCheckout(PADDLE_PRO_PRICE)});
+  var _payg=document.getElementById('btn-payg'); if(_payg) _payg.addEventListener('click',function(){openCheckout(PADDLE_PAYG_PRICE)});
 </script>
 </body>
 </html>
