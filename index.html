@@ -4,7 +4,26 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Translyo — Translate documents, keep the formatting</title>
-<meta name="description" content="Translate PDF, Word, PowerPoint, Excel and EPUB documents into 50+ languages while keeping the original layout, fonts and tables." />
+<meta name="description" content="Translate Word, PowerPoint and Excel files into 50+ languages and get the same file back, with tables, headings and layout kept. 3 free documents a day." />
+<link rel="canonical" href="https://translyo.com/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Translyo" />
+<meta property="og:url" content="https://translyo.com/" />
+<meta property="og:title" content="Translyo: translate documents, keep the formatting" />
+<meta property="og:description" content="Upload a Word, PowerPoint or Excel file and download it fully translated, with the layout intact. 3 free documents a day." />
+<meta property="og:image" content="https://translyo.com/apple-touch-icon.png" />
+<meta name="twitter:card" content="summary" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","name":"Translyo","url":"https://translyo.com/","applicationCategory":"BusinessApplication","operatingSystem":"Web",
+ "description":"Translate Word, PowerPoint, Excel and text files into 50+ languages while keeping the original layout.",
+ "offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Pro","price":"9","priceCurrency":"USD"},{"@type":"Offer","name":"Document pack (10)","price":"5","priceCurrency":"USD"}]},
+{"@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"Which file types can Translyo translate?","acceptedAnswer":{"@type":"Answer","text":"Word (.docx), PowerPoint (.pptx), Excel (.xlsx) and plain text (.txt). PDF support is coming soon. Older .doc, .ppt and .xls files can be saved as the newer format first."}},
+ {"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes, you can translate 3 documents a day for free, up to 30 MB each. Pro is $9 a month for unlimited documents, or buy a pack of 10 documents for $5."}},
+ {"@type":"Question","name":"Do you keep my files?","acceptedAnswer":{"@type":"Answer","text":"No. Files are translated in memory and sent straight back to you. Nothing is stored on our servers."}}
+]}]}
+</script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" type="image/png" href="/favicon.png" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -98,6 +117,15 @@
   .done{margin:18px;text-align:center;padding:30px 18px;border:1px solid var(--border);border-radius:var(--radius);background:var(--bg-soft)}
   .done .ok{width:54px;height:54px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;margin:0 auto 14px}
   .hidden{display:none}
+  .modal-bg{position:fixed;inset:0;background:rgba(10,10,20,.45);display:flex;align-items:center;justify-content:center;z-index:100;padding:20px}
+  .modal{background:var(--bg-elev);border:1px solid var(--border);border-radius:var(--radius-lg);max-width:440px;width:100%;padding:26px;box-shadow:0 20px 60px -20px rgba(0,0,0,.35)}
+  .modal h3{font-size:18px;font-weight:600;margin-bottom:8px}
+  .modal p{color:var(--text-soft);font-size:14.5px;line-height:1.55;margin-bottom:14px}
+  .modal input{width:100%;font:inherit;font-size:14px;padding:10px 12px;border:1px solid var(--border-strong);border-radius:10px;background:var(--bg);color:var(--text);margin-bottom:12px}
+  .modal .row{display:flex;gap:10px;flex-wrap:wrap}
+  .modal .row .btn{flex:1}
+  .modal code{display:block;word-break:break-all;background:var(--bg-soft);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:13px;margin:6px 0 14px;user-select:all}
+  .note{margin-top:14px;text-align:center;color:var(--text-soft);font-size:14px}
 
   section{padding:70px 0}
   .eyebrow{text-align:center;color:var(--accent);font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
@@ -150,7 +178,7 @@
       <a href="#how" data-i18n="nav_how">How it works</a>
       <a href="#features" data-i18n="nav_features">Features</a>
       <a href="#pricing" data-i18n="nav_pricing">Pricing</a>
-      <a href="blog/index.html">Blog</a>
+      <a href="/blog/">Blog</a>
     </nav>
     <div class="nav-cta">
       <div class="lang">
@@ -165,8 +193,8 @@
           <option value="ar">العربية</option>
         </select>
       </div>
-      <button class="btn btn-ghost" data-i18n="nav_signin">Sign in</button>
-      <button class="btn btn-primary" data-i18n="nav_start">Get started</button>
+      <button class="btn btn-ghost" id="btn-signin" data-i18n="nav_signin">My plan</button>
+      <button class="btn btn-primary" id="btn-start" data-i18n="nav_start">Get started</button>
     </div>
   </div>
 </header>
@@ -176,7 +204,7 @@
     <div class="wrap">
       <span class="pill"><span class="dot"></span><span data-i18n="pill">50+ languages · layout preserved</span></span>
       <h1><span data-i18n="h1a">Translate any document.</span><br><span class="grad" data-i18n="h1b">Keep the formatting.</span></h1>
-      <p class="sub" data-i18n="sub">Upload a PDF, Word, PowerPoint or EPUB and get it back fully translated — same fonts, tables, images and layout. No retyping, no broken pages.</p>
+      <p class="sub" data-i18n="sub">Upload a Word, PowerPoint or Excel file and get the same file back, fully translated, with its fonts, tables, images and layout in place. No retyping, no broken pages.</p>
     </div>
 
     <div class="wrap tool">
@@ -185,12 +213,12 @@
           <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></div>
           <h3 data-i18n="drop_h">Drop your document here</h3>
           <p><span data-i18n="drop_or">or</span> <span class="browse" data-i18n="drop_browse">browse files</span> · <span data-i18n="drop_size">up to 30&nbsp;MB</span></p>
-          <input type="file" id="file" class="hidden" accept=".pdf,.docx,.pptx,.xlsx,.epub,.txt" />
+          <input type="file" id="file" class="hidden" accept=".docx,.pptx,.xlsx,.txt" />
         </div>
 
         <div id="filerow" class="filerow hidden">
           <div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
-          <div class="meta"><div class="n" id="fname">document.pdf</div><div class="s" id="fsize">—</div></div>
+          <div class="meta"><div class="n" id="fname">document.docx</div><div class="s" id="fsize">—</div></div>
           <button class="rm" id="rm" aria-label="Remove"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
         </div>
 
@@ -199,18 +227,12 @@
             <label data-i18n="from">From</label>
             <select id="from" class="lg">
               <option value="auto" data-i18n="detect">Detect language</option>
-              <option>English</option><option>中文</option><option>日本語</option>
-              <option>한국어</option><option>Español</option><option>Français</option>
-              <option>Deutsch</option><option>Português</option><option>Русский</option><option>العربية</option>
             </select>
           </div>
           <button class="swap" id="swap" aria-label="Swap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></button>
           <div class="field">
             <label data-i18n="to">To</label>
             <select id="to" class="lg">
-              <option>中文</option><option selected>English</option><option>日本語</option>
-              <option>한국어</option><option>Español</option><option>Français</option>
-              <option>Deutsch</option><option>Português</option><option>Русский</option><option>العربية</option>
             </select>
           </div>
         </div>
@@ -237,7 +259,7 @@
 
       <div class="formats">
         <span data-i18n="supports">Supports</span>
-        <span class="tag">PDF</span><span class="tag">Word</span><span class="tag">PowerPoint</span><span class="tag">Excel</span><span class="tag">EPUB</span><span class="tag">TXT</span>
+        <span class="tag">Word</span><span class="tag">PowerPoint</span><span class="tag">Excel</span><span class="tag">TXT</span><span class="tag" style="opacity:.6" data-i18n="pdf_soon">PDF soon</span>
       </div>
     </div>
   </section>
@@ -292,7 +314,7 @@
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="free2">Up to 30 MB / file</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="free3">All formats &amp; languages</span></li>
           </ul>
-          <button class="btn plan-out" data-i18n="nav_start">Get started</button>
+          <button class="btn plan-out js-start" data-i18n="nav_start">Get started</button>
         </div>
         <div class="plan feat-plan">
           <span class="badge" data-i18n="popular">Most popular</span>
@@ -300,17 +322,17 @@
           <div class="amt">$9<span data-i18n="per_mo">/mo</span></div>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="pro1">Unlimited documents</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="pro2">Up to 300 MB / file</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="pro3">Priority speed · glossary</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="pro2">Up to 50 MB / file</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="pro3">Use it on any device with your key</span></li>
           </ul>
           <button class="btn btn-primary" id="btn-pro" data-i18n="upgrade">Upgrade to Pro</button>
         </div>
         <div class="plan">
           <div class="pn" data-i18n="p_payg">Pay as you go</div>
-          <div class="amt">$0.5<span data-i18n="per_doc">/doc</span></div>
+          <div class="amt">$5<span data-i18n="per_doc"> / 10 docs</span></div>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="payg1">No subscription</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="payg2">Large files supported</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="payg2">Files up to 50 MB</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg><span data-i18n="payg3">Credits never expire</span></li>
           </ul>
           <button class="btn plan-out" id="btn-payg" data-i18n="buy">Buy credits</button>
@@ -320,14 +342,40 @@
   </section>
 </main>
 
+<div id="m-up" class="modal-bg hidden" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h3 data-i18n="up_h">You've used today's 3 free documents</h3>
+    <p data-i18n="up_p">Go Pro for unlimited documents, or buy a pack of 10. Or come back tomorrow.</p>
+    <div class="row">
+      <button class="btn btn-primary js-pro" data-i18n="upgrade">Upgrade to Pro</button>
+      <button class="btn plan-out js-pack" data-i18n="buy">Buy 10 documents</button>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn btn-ghost js-close" data-i18n="lic_close">Close</button></div>
+  </div>
+</div>
+<div id="m-lic" class="modal-bg hidden" role="dialog" aria-modal="true">
+  <div class="modal">
+    <h3 data-i18n="lic_h">Your plan</h3>
+    <p id="lic-status"></p>
+    <p style="margin-bottom:4px" data-i18n="lic_key">Your license key:</p>
+    <code id="lic-key"></code>
+    <p data-i18n="lic_p">Paste the license key from your receipt email to use your plan on this device.</p>
+    <input id="lic-input" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" autocomplete="off" />
+    <div class="row">
+      <button class="btn btn-primary" id="lic-save" data-i18n="lic_save">Use this key</button>
+      <button class="btn btn-ghost js-close" data-i18n="lic_close">Close</button>
+    </div>
+  </div>
+</div>
+
 <footer>
   <div class="wrap foot">
     <div class="brand" style="font-size:16px"><span class="logo" style="width:26px;height:26px;font-size:13px">T</span>Translyo</div>
     <div class="links">
-      <a href="blog/index.html">Blog</a>
-      <a href="privacy.html" data-i18n="f_privacy">Privacy</a>
-      <a href="terms.html" data-i18n="f_terms">Terms</a>
-      <a href="refund.html" data-i18n="f_refund">Refund policy</a>
+      <a href="/blog/">Blog</a>
+      <a href="/privacy" data-i18n="f_privacy">Privacy</a>
+      <a href="/terms" data-i18n="f_terms">Terms</a>
+      <a href="/refund" data-i18n="f_refund">Refund policy</a>
       <a href="mailto:support@translyo.com" data-i18n="f_contact">Contact</a>
     </div>
     <div>© 2026 Translyo</div>
@@ -336,19 +384,19 @@
 
 <script>
   const I18N={
-    en:{nav_how:"How it works",nav_features:"Features",nav_pricing:"Pricing",nav_signin:"Sign in",nav_start:"Get started",pill:"50+ languages · layout preserved",h1a:"Translate any document.",h1b:"Keep the formatting.",sub:"Upload a PDF, Word, PowerPoint or EPUB and get it back fully translated — same fonts, tables, images and layout. No retyping, no broken pages.",drop_h:"Drop your document here",drop_or:"or",drop_browse:"browse files",drop_size:"up to 30 MB",from:"From",to:"To",detect:"Detect language",translate:"Translate document",supports:"Supports",done_h:"Translation ready",done_p:"Formatting preserved",download:"Download translated file",feat_eye:"Why Translyo",feat_h2:"Built for documents, not just text",feat_lead:"Most translators dump plain text and wreck your layout. Translyo rebuilds the file exactly as it was.",f1h:"Layout preserved",f1p:"Tables, columns, headers, footers, images and fonts stay exactly where they were.",f2h:"50+ languages",f2p:"Translate between any pair, with automatic source-language detection.",f3h:"Fast & private",f3p:"A 50-page report in under a minute. Files are deleted automatically after download.",how_eye:"How it works",how_h2:"Three steps. That's it.",s1h:"Upload your file",s1p:"Drag in a PDF, Word, PPT, Excel or EPUB — up to 30 MB on the free plan.",s2h:"Pick a language",s2p:"Choose your target language. Source is detected automatically.",s3h:"Download",s3p:"Get the translated file back in the same format, ready to share.",price_eye:"Pricing",price_h2:"Start free. Pay only when you scale.",p_free:"Free",p_pro:"Pro",p_payg:"Pay as you go",per_mo:"/mo",per_doc:"/doc",free1:"3 documents / day",free2:"Up to 30 MB / file",free3:"All formats & languages",pro1:"Unlimited documents",pro2:"Up to 300 MB / file",pro3:"Priority speed · glossary",payg1:"No subscription",payg2:"Large files supported",payg3:"Credits never expire",popular:"Most popular",upgrade:"Upgrade to Pro",buy:"Buy credits",f_privacy:"Privacy",f_terms:"Terms",f_refund:"Refund policy",f_contact:"Contact",steps:["Reading layout…","Extracting text…","Translating…","Rebuilding document…"]},
-    "zh-TW":{nav_how:"運作方式",nav_features:"功能",nav_pricing:"價格",nav_signin:"登入",nav_start:"開始使用",pill:"50+ 語言 · 保留版面",h1a:"翻譯任何文件。",h1b:"完整保留排版。",sub:"上傳 PDF、Word、PowerPoint 或 EPUB，取回完整翻譯的文件——字型、表格、圖片與版面原樣保留，免重打、不亂版。",drop_h:"將文件拖曳到這裡",drop_or:"或",drop_browse:"瀏覽檔案",drop_size:"最大 30 MB",from:"來源",to:"目標",detect:"自動偵測語言",translate:"翻譯文件",supports:"支援",done_h:"翻譯完成",done_p:"已保留排版",download:"下載翻譯後的檔案",feat_eye:"為什麼選 Translyo",feat_h2:"為文件而生，不只是文字",feat_lead:"多數翻譯工具只輸出純文字、破壞版面。Translyo 會原樣重建你的檔案。",f1h:"保留版面",f1p:"表格、欄位、頁首頁尾、圖片與字型全部留在原位。",f2h:"50+ 語言",f2p:"任意語言互譯，並自動偵測來源語言。",f3h:"快速且私密",f3p:"50 頁報告不到一分鐘。檔案於下載後自動刪除。",how_eye:"運作方式",how_h2:"三步驟搞定。",s1h:"上傳檔案",s1p:"拖入 PDF、Word、PPT、Excel 或 EPUB——免費方案最大 30 MB。",s2h:"選擇語言",s2p:"選好目標語言，來源語言自動偵測。",s3h:"下載",s3p:"以相同格式取回翻譯檔，立即可分享。",price_eye:"價格",price_h2:"免費開始，規模化再付費。",p_free:"免費",p_pro:"專業版",p_payg:"按次付費",per_mo:"/月",per_doc:"/份",free1:"每天 3 份文件",free2:"每檔最大 30 MB",free3:"所有格式與語言",pro1:"文件無上限",pro2:"每檔最大 300 MB",pro3:"優先速度 · 術語庫",payg1:"免訂閱",payg2:"支援大型檔案",payg3:"點數永不過期",popular:"最受歡迎",upgrade:"升級專業版",buy:"購買點數",f_privacy:"隱私權",f_terms:"條款",f_refund:"退款政策",f_contact:"聯絡我們",steps:["讀取版面…","擷取文字…","翻譯中…","重建文件…"]},
-    ja:{nav_how:"使い方",nav_features:"機能",nav_pricing:"料金",nav_signin:"ログイン",nav_start:"今すぐ始める",pill:"50以上の言語 · レイアウト保持",h1a:"あらゆる文書を翻訳。",h1b:"書式はそのまま。",sub:"PDF・Word・PowerPoint・EPUB をアップロードすると、フォント・表・画像・レイアウトをそのままに翻訳して返します。打ち直し不要、崩れなし。",drop_h:"ここに文書をドロップ",drop_or:"または",drop_browse:"ファイルを選択",drop_size:"最大 30 MB",from:"翻訳元",to:"翻訳先",detect:"言語を自動検出",translate:"文書を翻訳",supports:"対応形式",done_h:"翻訳が完了しました",done_p:"書式を保持しました",download:"翻訳ファイルをダウンロード",feat_eye:"Translyo の特長",feat_h2:"テキストだけでなく、文書のために",feat_lead:"多くの翻訳ツールはプレーンテキストを出力し、レイアウトを壊します。Translyo は元のまま再構築します。",f1h:"レイアウト保持",f1p:"表・段組み・ヘッダー・フッター・画像・フォントを元の位置のまま。",f2h:"50以上の言語",f2p:"任意の言語間で翻訳、翻訳元は自動検出。",f3h:"高速・安全",f3p:"50ページの資料も1分以内。ファイルはダウンロード後に自動削除。",how_eye:"使い方",how_h2:"たった3ステップ。",s1h:"ファイルをアップロード",s1p:"PDF・Word・PPT・Excel・EPUB をドラッグ。無料プランは最大30MB。",s2h:"言語を選ぶ",s2p:"翻訳先を選択。翻訳元は自動検出されます。",s3h:"ダウンロード",s3p:"同じ形式で翻訳ファイルを取得、すぐ共有できます。",price_eye:"料金",price_h2:"無料で開始。拡大時だけ支払い。",p_free:"無料",p_pro:"プロ",p_payg:"従量課金",per_mo:"/月",per_doc:"/件",free1:"1日3文書",free2:"1ファイル最大30MB",free3:"全形式・全言語",pro1:"文書数無制限",pro2:"1ファイル最大300MB",pro3:"優先処理 · 用語集",payg1:"サブスク不要",payg2:"大容量対応",payg3:"クレジット無期限",popular:"人気",upgrade:"プロにアップグレード",buy:"クレジット購入",f_privacy:"プライバシー",f_terms:"利用規約",f_refund:"返金ポリシー",f_contact:"お問い合わせ",steps:["レイアウトを読込…","テキスト抽出…","翻訳中…","文書を再構築…"]},
-    ko:{nav_how:"이용 방법",nav_features:"기능",nav_pricing:"요금",nav_signin:"로그인",nav_start:"시작하기",pill:"50개 이상 언어 · 서식 유지",h1a:"어떤 문서든 번역하세요.",h1b:"서식은 그대로.",sub:"PDF·Word·PowerPoint·EPUB를 올리면 글꼴·표·이미지·레이아웃을 그대로 유지한 채 번역해 드립니다. 다시 입력할 필요 없이, 깨짐 없이.",drop_h:"여기에 문서를 끌어다 놓으세요",drop_or:"또는",drop_browse:"파일 찾아보기",drop_size:"최대 30MB",from:"원본",to:"번역",detect:"언어 자동 감지",translate:"문서 번역",supports:"지원 형식",done_h:"번역 완료",done_p:"서식 유지됨",download:"번역 파일 다운로드",feat_eye:"왜 Translyo인가",feat_h2:"텍스트가 아닌 문서를 위해",feat_lead:"대부분의 번역기는 일반 텍스트만 내놓고 레이아웃을 망칩니다. Translyo는 원본 그대로 재구성합니다.",f1h:"레이아웃 유지",f1p:"표·단·머리글·바닥글·이미지·글꼴이 원래 자리에 그대로.",f2h:"50개 이상 언어",f2p:"모든 언어 쌍 번역, 원본 언어 자동 감지.",f3h:"빠르고 안전",f3p:"50쪽 문서도 1분 이내. 파일은 다운로드 후 자동 삭제.",how_eye:"이용 방법",how_h2:"단 세 단계.",s1h:"파일 업로드",s1p:"PDF·Word·PPT·Excel·EPUB를 끌어다 놓으세요. 무료 플랜 최대 30MB.",s2h:"언어 선택",s2p:"대상 언어를 선택하세요. 원본은 자동 감지됩니다.",s3h:"다운로드",s3p:"같은 형식으로 번역 파일을 받아 바로 공유하세요.",price_eye:"요금",price_h2:"무료로 시작, 확장할 때만 결제.",p_free:"무료",p_pro:"프로",p_payg:"사용한 만큼",per_mo:"/월",per_doc:"/건",free1:"하루 3개 문서",free2:"파일당 최대 30MB",free3:"모든 형식·언어",pro1:"문서 무제한",pro2:"파일당 최대 300MB",pro3:"우선 처리 · 용어집",payg1:"구독 없음",payg2:"대용량 지원",payg3:"크레딧 무기한",popular:"인기",upgrade:"프로로 업그레이드",buy:"크레딧 구매",f_privacy:"개인정보",f_terms:"약관",f_refund:"환불 정책",f_contact:"문의",steps:["레이아웃 읽는 중…","텍스트 추출 중…","번역 중…","문서 재구성 중…"]},
-    es:{nav_how:"Cómo funciona",nav_features:"Funciones",nav_pricing:"Precios",nav_signin:"Iniciar sesión",nav_start:"Empezar",pill:"+50 idiomas · formato intacto",h1a:"Traduce cualquier documento.",h1b:"Conserva el formato.",sub:"Sube un PDF, Word, PowerPoint o EPUB y recíbelo traducido por completo: mismas fuentes, tablas, imágenes y diseño. Sin reescribir, sin páginas rotas.",drop_h:"Arrastra tu documento aquí",drop_or:"o",drop_browse:"explorar archivos",drop_size:"hasta 30 MB",from:"De",to:"A",detect:"Detectar idioma",translate:"Traducir documento",supports:"Admite",done_h:"Traducción lista",done_p:"Formato conservado",download:"Descargar archivo traducido",feat_eye:"Por qué Translyo",feat_h2:"Hecho para documentos, no solo texto",feat_lead:"La mayoría de traductores vuelcan texto plano y arruinan el diseño. Translyo reconstruye el archivo tal cual era.",f1h:"Formato conservado",f1p:"Tablas, columnas, encabezados, pies, imágenes y fuentes se quedan en su sitio.",f2h:"+50 idiomas",f2p:"Traduce entre cualquier par, con detección automática del idioma de origen.",f3h:"Rápido y privado",f3p:"Un informe de 50 páginas en menos de un minuto. Los archivos se borran tras la descarga.",how_eye:"Cómo funciona",how_h2:"Tres pasos. Nada más.",s1h:"Sube tu archivo",s1p:"Arrastra un PDF, Word, PPT, Excel o EPUB: hasta 30 MB en el plan gratis.",s2h:"Elige un idioma",s2p:"Elige el idioma de destino. El origen se detecta solo.",s3h:"Descarga",s3p:"Recibe el archivo traducido en el mismo formato, listo para compartir.",price_eye:"Precios",price_h2:"Empieza gratis. Paga solo al crecer.",p_free:"Gratis",p_pro:"Pro",p_payg:"Pago por uso",per_mo:"/mes",per_doc:"/doc",free1:"3 documentos / día",free2:"Hasta 30 MB / archivo",free3:"Todos los formatos e idiomas",pro1:"Documentos ilimitados",pro2:"Hasta 300 MB / archivo",pro3:"Velocidad prioritaria · glosario",payg1:"Sin suscripción",payg2:"Archivos grandes",payg3:"Los créditos no caducan",popular:"Más popular",upgrade:"Pasar a Pro",buy:"Comprar créditos",f_privacy:"Privacidad",f_terms:"Términos",f_refund:"Reembolsos",f_contact:"Contacto",steps:["Leyendo el diseño…","Extrayendo texto…","Traduciendo…","Reconstruyendo documento…"]},
-    fr:{nav_how:"Comment ça marche",nav_features:"Fonctions",nav_pricing:"Tarifs",nav_signin:"Se connecter",nav_start:"Commencer",pill:"+50 langues · mise en page conservée",h1a:"Traduisez n'importe quel document.",h1b:"Gardez la mise en forme.",sub:"Importez un PDF, Word, PowerPoint ou EPUB et récupérez-le entièrement traduit : mêmes polices, tableaux, images et mise en page. Sans ressaisie, sans pages cassées.",drop_h:"Déposez votre document ici",drop_or:"ou",drop_browse:"parcourir les fichiers",drop_size:"jusqu'à 30 Mo",from:"De",to:"Vers",detect:"Détecter la langue",translate:"Traduire le document",supports:"Prend en charge",done_h:"Traduction prête",done_p:"Mise en forme conservée",download:"Télécharger le fichier traduit",feat_eye:"Pourquoi Translyo",feat_h2:"Conçu pour les documents, pas juste le texte",feat_lead:"La plupart des traducteurs sortent du texte brut et cassent la mise en page. Translyo reconstruit le fichier à l'identique.",f1h:"Mise en page conservée",f1p:"Tableaux, colonnes, en-têtes, pieds de page, images et polices restent en place.",f2h:"+50 langues",f2p:"Traduisez entre toutes les paires, avec détection automatique de la langue source.",f3h:"Rapide et privé",f3p:"Un rapport de 50 pages en moins d'une minute. Les fichiers sont supprimés après téléchargement.",how_eye:"Comment ça marche",how_h2:"Trois étapes. C'est tout.",s1h:"Importez votre fichier",s1p:"Glissez un PDF, Word, PPT, Excel ou EPUB — jusqu'à 30 Mo en gratuit.",s2h:"Choisissez une langue",s2p:"Choisissez la langue cible. La source est détectée automatiquement.",s3h:"Téléchargez",s3p:"Récupérez le fichier traduit au même format, prêt à partager.",price_eye:"Tarifs",price_h2:"Commencez gratuitement. Payez à mesure.",p_free:"Gratuit",p_pro:"Pro",p_payg:"À l'usage",per_mo:"/mois",per_doc:"/doc",free1:"3 documents / jour",free2:"Jusqu'à 30 Mo / fichier",free3:"Tous formats et langues",pro1:"Documents illimités",pro2:"Jusqu'à 300 Mo / fichier",pro3:"Vitesse prioritaire · glossaire",payg1:"Sans abonnement",payg2:"Gros fichiers acceptés",payg3:"Crédits sans expiration",popular:"Le plus choisi",upgrade:"Passer à Pro",buy:"Acheter des crédits",f_privacy:"Confidentialité",f_terms:"Conditions",f_refund:"Remboursement",f_contact:"Contact",steps:["Lecture de la mise en page…","Extraction du texte…","Traduction…","Reconstruction du document…"]},
-    de:{nav_how:"So funktioniert's",nav_features:"Funktionen",nav_pricing:"Preise",nav_signin:"Anmelden",nav_start:"Loslegen",pill:"50+ Sprachen · Layout bleibt erhalten",h1a:"Übersetze jedes Dokument.",h1b:"Formatierung bleibt erhalten.",sub:"Lade ein PDF, Word, PowerPoint oder EPUB hoch und erhalte es vollständig übersetzt zurück – gleiche Schriften, Tabellen, Bilder und Layout. Kein Abtippen, keine kaputten Seiten.",drop_h:"Dokument hier ablegen",drop_or:"oder",drop_browse:"Dateien durchsuchen",drop_size:"bis 30 MB",from:"Von",to:"Nach",detect:"Sprache erkennen",translate:"Dokument übersetzen",supports:"Unterstützt",done_h:"Übersetzung fertig",done_p:"Formatierung erhalten",download:"Übersetzte Datei herunterladen",feat_eye:"Warum Translyo",feat_h2:"Für Dokumente gemacht, nicht nur für Text",feat_lead:"Die meisten Übersetzer geben nur reinen Text aus und zerstören das Layout. Translyo baut die Datei originalgetreu wieder auf.",f1h:"Layout erhalten",f1p:"Tabellen, Spalten, Kopf- und Fußzeilen, Bilder und Schriften bleiben an Ort und Stelle.",f2h:"50+ Sprachen",f2p:"Übersetze zwischen beliebigen Sprachpaaren, mit automatischer Quellsprachenerkennung.",f3h:"Schnell & privat",f3p:"Ein 50-Seiten-Bericht in unter einer Minute. Dateien werden nach dem Download automatisch gelöscht.",how_eye:"So funktioniert's",how_h2:"Drei Schritte. Mehr nicht.",s1h:"Datei hochladen",s1p:"Zieh ein PDF, Word, PPT, Excel oder EPUB rein – bis 30 MB im Gratis-Plan.",s2h:"Sprache wählen",s2p:"Zielsprache wählen. Die Quelle wird automatisch erkannt.",s3h:"Herunterladen",s3p:"Erhalte die übersetzte Datei im selben Format, bereit zum Teilen.",price_eye:"Preise",price_h2:"Gratis starten. Erst beim Wachsen zahlen.",p_free:"Gratis",p_pro:"Pro",p_payg:"Pay as you go",per_mo:"/Mon.",per_doc:"/Dok.",free1:"3 Dokumente / Tag",free2:"Bis 30 MB / Datei",free3:"Alle Formate & Sprachen",pro1:"Unbegrenzte Dokumente",pro2:"Bis 300 MB / Datei",pro3:"Vorrang · Glossar",payg1:"Kein Abo",payg2:"Große Dateien möglich",payg3:"Guthaben verfällt nie",popular:"Am beliebtesten",upgrade:"Auf Pro upgraden",buy:"Guthaben kaufen",f_privacy:"Datenschutz",f_terms:"AGB",f_refund:"Rückerstattung",f_contact:"Kontakt",steps:["Layout wird gelesen…","Text wird extrahiert…","Übersetzen…","Dokument wird neu aufgebaut…"]},
-    ar:{nav_how:"كيف يعمل",nav_features:"المزايا",nav_pricing:"الأسعار",nav_signin:"تسجيل الدخول",nav_start:"ابدأ الآن",pill:"أكثر من 50 لغة · مع الحفاظ على التنسيق",h1a:"ترجم أي مستند.",h1b:"مع الحفاظ على التنسيق.",sub:"ارفع ملف PDF أو Word أو PowerPoint أو EPUB واسترجعه مترجمًا بالكامل — نفس الخطوط والجداول والصور والتخطيط. دون إعادة كتابة ودون صفحات مكسورة.",drop_h:"أفلت مستندك هنا",drop_or:"أو",drop_browse:"تصفّح الملفات",drop_size:"حتى 30 ميغابايت",from:"من",to:"إلى",detect:"اكتشاف اللغة",translate:"ترجمة المستند",supports:"يدعم",done_h:"الترجمة جاهزة",done_p:"تم الحفاظ على التنسيق",download:"تنزيل الملف المترجم",feat_eye:"لماذا Translyo",feat_h2:"مصمم للمستندات، لا للنص فقط",feat_lead:"معظم المترجمات تُخرج نصًا عاديًا وتفسد التخطيط. أما Translyo فيعيد بناء الملف كما كان تمامًا.",f1h:"الحفاظ على التخطيط",f1p:"الجداول والأعمدة والرؤوس والتذييلات والصور والخطوط تبقى في أماكنها.",f2h:"أكثر من 50 لغة",f2p:"ترجمة بين أي زوج لغوي مع اكتشاف تلقائي للغة المصدر.",f3h:"سريع وخاص",f3p:"تقرير من 50 صفحة في أقل من دقيقة. تُحذف الملفات تلقائيًا بعد التنزيل.",how_eye:"كيف يعمل",how_h2:"ثلاث خطوات فقط.",s1h:"ارفع ملفك",s1p:"اسحب ملف PDF أو Word أو PPT أو Excel أو EPUB — حتى 30 ميغابايت في الخطة المجانية.",s2h:"اختر اللغة",s2p:"اختر اللغة الهدف. تُكتشف لغة المصدر تلقائيًا.",s3h:"التنزيل",s3p:"احصل على الملف المترجم بنفس الصيغة جاهزًا للمشاركة.",price_eye:"الأسعار",price_h2:"ابدأ مجانًا. ادفع عند التوسّع فقط.",p_free:"مجاني",p_pro:"احترافي",p_payg:"الدفع حسب الاستخدام",per_mo:"/شهر",per_doc:"/مستند",free1:"3 مستندات / يوم",free2:"حتى 30 ميغابايت / ملف",free3:"كل الصيغ واللغات",pro1:"مستندات غير محدودة",pro2:"حتى 300 ميغابايت / ملف",pro3:"سرعة أولوية · مسرد",payg1:"دون اشتراك",payg2:"دعم الملفات الكبيرة",payg3:"الرصيد لا ينتهي",popular:"الأكثر شيوعًا",upgrade:"الترقية إلى الاحترافي",buy:"شراء رصيد",f_privacy:"الخصوصية",f_terms:"الشروط",f_refund:"سياسة الاسترداد",f_contact:"اتصل بنا",steps:["قراءة التخطيط…","استخراج النص…","جارٍ الترجمة…","إعادة بناء المستند…"]}
+    en:{nav_how:"How it works",nav_features:"Features",nav_pricing:"Pricing",nav_signin:"My plan",nav_start:"Get started",pill:"50+ languages · layout preserved",h1a:"Translate any document.",h1b:"Keep the formatting.",sub:"Upload a Word, PowerPoint or Excel file and get the same file back, fully translated, with its fonts, tables, images and layout in place. No retyping, no broken pages.",drop_h:"Drop your document here",drop_or:"or",drop_browse:"browse files",drop_size:"up to 30 MB",from:"From",to:"To",detect:"Detect language",translate:"Translate document",supports:"Supports",done_h:"Translation ready",done_p:"Formatting preserved",download:"Download translated file",feat_eye:"Why Translyo",feat_h2:"Built for documents, not just text",feat_lead:"Most translators dump plain text and wreck your layout. Translyo rebuilds the file exactly as it was.",f1h:"Layout preserved",f1p:"Tables, columns, headers, footers, images and fonts stay exactly where they were.",f2h:"50+ languages",f2p:"Translate between any pair, with automatic source-language detection.",f3h:"Fast & private",f3p:"Most documents are ready in about a minute. Files are translated in memory and never stored.",how_eye:"How it works",how_h2:"Three steps. That's it.",s1h:"Upload your file",s1p:"Drag in a Word, PowerPoint, Excel or text file, up to 30 MB on the free plan.",s2h:"Pick a language",s2p:"Choose your target language. Source is detected automatically.",s3h:"Download",s3p:"Get the translated file back in the same format, ready to share.",price_eye:"Pricing",price_h2:"Start free. Pay only when you scale.",p_free:"Free",p_pro:"Pro",p_payg:"Pay as you go",per_mo:"/mo",per_doc:" / 10 docs",free1:"3 documents / day",free2:"Up to 30 MB / file",free3:"All formats & languages",pro1:"Unlimited documents",pro2:"Up to 50 MB / file",pro3:"Use it on any device with your key",payg1:"No subscription",payg2:"Files up to 50 MB",payg3:"Credits never expire",popular:"Most popular",upgrade:"Upgrade to Pro",buy:"Buy 10 documents",f_privacy:"Privacy",f_terms:"Terms",f_refund:"Refund policy",f_contact:"Contact",pdf_soon:"PDF soon",up_h:"You've used today's 3 free documents",up_p:"Go Pro for unlimited documents, or buy a pack of 10. Or come back tomorrow.",lic_h:"Your plan",lic_p:"Paste the license key from your receipt email to use your plan on this device.",lic_save:"Use this key",lic_close:"Close",lic_free:"Free plan · {n} free documents left today",lic_pro:"Pro is active on this device",lic_credits:"{n} documents left in your pack",lic_key:"Your license key (keep it to use your plan on other devices):",thanks:"Payment received. Your plan is ready on this device.",soon:"Checkout opens soon. Please check back in a day or two.",steps:["Reading layout…","Extracting text…","Translating…","Rebuilding document…"]},
+    "zh-TW":{nav_how:"運作方式",nav_features:"功能",nav_pricing:"價格",nav_signin:"我的方案",nav_start:"開始使用",pill:"50+ 語言 · 保留版面",h1a:"翻譯任何文件。",h1b:"完整保留排版。",sub:"上傳 Word、PowerPoint 或 Excel，取回同一個檔案的完整翻譯版本，字型、表格、圖片與版面原樣保留，免重打、不亂版。",drop_h:"將文件拖曳到這裡",drop_or:"或",drop_browse:"瀏覽檔案",drop_size:"最大 30 MB",from:"來源",to:"目標",detect:"自動偵測語言",translate:"翻譯文件",supports:"支援",done_h:"翻譯完成",done_p:"已保留排版",download:"下載翻譯後的檔案",feat_eye:"為什麼選 Translyo",feat_h2:"為文件而生，不只是文字",feat_lead:"多數翻譯工具只輸出純文字、破壞版面。Translyo 會原樣重建你的檔案。",f1h:"保留版面",f1p:"表格、欄位、頁首頁尾、圖片與字型全部留在原位。",f2h:"50+ 語言",f2p:"任意語言互譯，並自動偵測來源語言。",f3h:"快速且私密",f3p:"多數文件約一分鐘完成。檔案只在記憶體中翻譯，不會儲存。",how_eye:"運作方式",how_h2:"三步驟搞定。",s1h:"上傳檔案",s1p:"拖入 Word、PowerPoint、Excel 或文字檔，免費方案最大 30 MB。",s2h:"選擇語言",s2p:"選好目標語言，來源語言自動偵測。",s3h:"下載",s3p:"以相同格式取回翻譯檔，立即可分享。",price_eye:"價格",price_h2:"免費開始，規模化再付費。",p_free:"免費",p_pro:"專業版",p_payg:"按次付費",per_mo:"/月",per_doc:" / 10 份",free1:"每天 3 份文件",free2:"每檔最大 30 MB",free3:"所有格式與語言",pro1:"文件無上限",pro2:"每檔最大 50 MB",pro3:"用金鑰在任何裝置使用",payg1:"免訂閱",payg2:"每檔最大 50 MB",payg3:"點數永不過期",popular:"最受歡迎",upgrade:"升級專業版",buy:"購買 10 份",f_privacy:"隱私權",f_terms:"條款",f_refund:"退款政策",f_contact:"聯絡我們",pdf_soon:"PDF 即將支援",up_h:"今天的 3 份免費額度已用完",up_p:"升級專業版不限份數，或購買 10 份；也可以明天再來。",lic_h:"我的方案",lic_p:"貼上收據郵件裡的授權金鑰，就能在這台裝置使用你的方案。",lic_save:"使用此金鑰",lic_close:"關閉",lic_free:"免費方案 · 今天還剩 {n} 份",lic_pro:"此裝置已啟用專業版",lic_credits:"文件包還剩 {n} 份",lic_key:"你的授權金鑰（在其他裝置使用時需要）：",thanks:"付款成功，方案已在此裝置啟用。",soon:"付款功能即將開放，請過一兩天再來。",steps:["讀取版面…","擷取文字…","翻譯中…","重建文件…"]},
+    ja:{nav_how:"使い方",nav_features:"機能",nav_pricing:"料金",nav_signin:"マイプラン",nav_start:"今すぐ始める",pill:"50以上の言語 · レイアウト保持",h1a:"あらゆる文書を翻訳。",h1b:"書式はそのまま。",sub:"Word・PowerPoint・Excel をアップロードすると、フォント・表・画像・レイアウトをそのままに、同じファイルを翻訳して返します。打ち直し不要、崩れなし。",drop_h:"ここに文書をドロップ",drop_or:"または",drop_browse:"ファイルを選択",drop_size:"最大 30 MB",from:"翻訳元",to:"翻訳先",detect:"言語を自動検出",translate:"文書を翻訳",supports:"対応形式",done_h:"翻訳が完了しました",done_p:"書式を保持しました",download:"翻訳ファイルをダウンロード",feat_eye:"Translyo の特長",feat_h2:"テキストだけでなく、文書のために",feat_lead:"多くの翻訳ツールはプレーンテキストを出力し、レイアウトを壊します。Translyo は元のまま再構築します。",f1h:"レイアウト保持",f1p:"表・段組み・ヘッダー・フッター・画像・フォントを元の位置のまま。",f2h:"50以上の言語",f2p:"任意の言語間で翻訳、翻訳元は自動検出。",f3h:"高速・安全",f3p:"ほとんどの文書は約1分で完了。ファイルはメモリ上で翻訳され、保存されません。",how_eye:"使い方",how_h2:"たった3ステップ。",s1h:"ファイルをアップロード",s1p:"Word・PowerPoint・Excel・テキストをドラッグ。無料プランは最大30MB。",s2h:"言語を選ぶ",s2p:"翻訳先を選択。翻訳元は自動検出されます。",s3h:"ダウンロード",s3p:"同じ形式で翻訳ファイルを取得、すぐ共有できます。",price_eye:"料金",price_h2:"無料で開始。拡大時だけ支払い。",p_free:"無料",p_pro:"プロ",p_payg:"従量課金",per_mo:"/月",per_doc:" / 10件",free1:"1日3文書",free2:"1ファイル最大30MB",free3:"全形式・全言語",pro1:"文書数無制限",pro2:"1ファイル最大50MB",pro3:"キーでどの端末でも利用可能",payg1:"サブスク不要",payg2:"1ファイル最大50MB",payg3:"クレジット無期限",popular:"人気",upgrade:"プロにアップグレード",buy:"10件分を購入",f_privacy:"プライバシー",f_terms:"利用規約",f_refund:"返金ポリシー",f_contact:"お問い合わせ",pdf_soon:"PDF 近日対応",up_h:"本日の無料3件を使い切りました",up_p:"プロなら無制限、または10件パックを購入。明日また無料で使えます。",lic_h:"マイプラン",lic_p:"領収メールのライセンスキーを貼り付けると、この端末でプランを使えます。",lic_save:"このキーを使う",lic_close:"閉じる",lic_free:"無料プラン · 本日残り {n} 件",lic_pro:"この端末でプロが有効です",lic_credits:"パック残り {n} 件",lic_key:"ライセンスキー（他の端末で使うときに必要）：",thanks:"お支払いを受け付けました。この端末でプランが有効です。",soon:"決済はまもなく開始します。数日後にもう一度お試しください。",steps:["レイアウトを読込…","テキスト抽出…","翻訳中…","文書を再構築…"]},
+    ko:{nav_how:"이용 방법",nav_features:"기능",nav_pricing:"요금",nav_signin:"내 플랜",nav_start:"시작하기",pill:"50개 이상 언어 · 서식 유지",h1a:"어떤 문서든 번역하세요.",h1b:"서식은 그대로.",sub:"Word·PowerPoint·Excel 파일을 올리면 글꼴·표·이미지·레이아웃을 그대로 유지한 같은 파일로 번역해 드립니다. 다시 입력할 필요 없이, 깨짐 없이.",drop_h:"여기에 문서를 끌어다 놓으세요",drop_or:"또는",drop_browse:"파일 찾아보기",drop_size:"최대 30MB",from:"원본",to:"번역",detect:"언어 자동 감지",translate:"문서 번역",supports:"지원 형식",done_h:"번역 완료",done_p:"서식 유지됨",download:"번역 파일 다운로드",feat_eye:"왜 Translyo인가",feat_h2:"텍스트가 아닌 문서를 위해",feat_lead:"대부분의 번역기는 일반 텍스트만 내놓고 레이아웃을 망칩니다. Translyo는 원본 그대로 재구성합니다.",f1h:"레이아웃 유지",f1p:"표·단·머리글·바닥글·이미지·글꼴이 원래 자리에 그대로.",f2h:"50개 이상 언어",f2p:"모든 언어 쌍 번역, 원본 언어 자동 감지.",f3h:"빠르고 안전",f3p:"대부분의 문서는 약 1분이면 완료됩니다. 파일은 메모리에서만 번역되며 저장되지 않습니다.",how_eye:"이용 방법",how_h2:"단 세 단계.",s1h:"파일 업로드",s1p:"Word·PowerPoint·Excel·텍스트 파일을 끌어다 놓으세요. 무료 플랜 최대 30MB.",s2h:"언어 선택",s2p:"대상 언어를 선택하세요. 원본은 자동 감지됩니다.",s3h:"다운로드",s3p:"같은 형식으로 번역 파일을 받아 바로 공유하세요.",price_eye:"요금",price_h2:"무료로 시작, 확장할 때만 결제.",p_free:"무료",p_pro:"프로",p_payg:"사용한 만큼",per_mo:"/월",per_doc:" / 10건",free1:"하루 3개 문서",free2:"파일당 최대 30MB",free3:"모든 형식·언어",pro1:"문서 무제한",pro2:"파일당 최대 50MB",pro3:"키로 어느 기기에서나 사용",payg1:"구독 없음",payg2:"파일당 최대 50MB",payg3:"크레딧 무기한",popular:"인기",upgrade:"프로로 업그레이드",buy:"10건 구매",f_privacy:"개인정보",f_terms:"약관",f_refund:"환불 정책",f_contact:"문의",pdf_soon:"PDF 곧 지원",up_h:"오늘 무료 3건을 모두 사용했어요",up_p:"프로로 무제한 이용하거나 10건 팩을 구매하세요. 내일 다시 무료로 쓸 수 있어요.",lic_h:"내 플랜",lic_p:"영수증 메일의 라이선스 키를 붙여 넣으면 이 기기에서 플랜을 쓸 수 있어요.",lic_save:"이 키 사용",lic_close:"닫기",lic_free:"무료 플랜 · 오늘 {n}건 남음",lic_pro:"이 기기에서 프로가 활성화됨",lic_credits:"팩 {n}건 남음",lic_key:"라이선스 키 (다른 기기에서 쓸 때 필요):",thanks:"결제가 완료됐어요. 이 기기에서 플랜이 활성화됐어요.",soon:"결제는 곧 열립니다. 하루 이틀 뒤 다시 확인해 주세요.",steps:["레이아웃 읽는 중…","텍스트 추출 중…","번역 중…","문서 재구성 중…"]},
+    es:{nav_how:"Cómo funciona",nav_features:"Funciones",nav_pricing:"Precios",nav_signin:"Mi plan",nav_start:"Empezar",pill:"+50 idiomas · formato intacto",h1a:"Traduce cualquier documento.",h1b:"Conserva el formato.",sub:"Sube un Word, PowerPoint o Excel y recibe el mismo archivo traducido por completo, con fuentes, tablas, imágenes y diseño intactos. Sin reescribir, sin páginas rotas.",drop_h:"Arrastra tu documento aquí",drop_or:"o",drop_browse:"explorar archivos",drop_size:"hasta 30 MB",from:"De",to:"A",detect:"Detectar idioma",translate:"Traducir documento",supports:"Admite",done_h:"Traducción lista",done_p:"Formato conservado",download:"Descargar archivo traducido",feat_eye:"Por qué Translyo",feat_h2:"Hecho para documentos, no solo texto",feat_lead:"La mayoría de traductores vuelcan texto plano y arruinan el diseño. Translyo reconstruye el archivo tal cual era.",f1h:"Formato conservado",f1p:"Tablas, columnas, encabezados, pies, imágenes y fuentes se quedan en su sitio.",f2h:"+50 idiomas",f2p:"Traduce entre cualquier par, con detección automática del idioma de origen.",f3h:"Rápido y privado",f3p:"La mayoría de documentos están listos en un minuto. Los archivos se traducen en memoria y nunca se guardan.",how_eye:"Cómo funciona",how_h2:"Tres pasos. Nada más.",s1h:"Sube tu archivo",s1p:"Arrastra un Word, PowerPoint, Excel o texto: hasta 30 MB en el plan gratis.",s2h:"Elige un idioma",s2p:"Elige el idioma de destino. El origen se detecta solo.",s3h:"Descarga",s3p:"Recibe el archivo traducido en el mismo formato, listo para compartir.",price_eye:"Precios",price_h2:"Empieza gratis. Paga solo al crecer.",p_free:"Gratis",p_pro:"Pro",p_payg:"Pago por uso",per_mo:"/mes",per_doc:" / 10 docs",free1:"3 documentos / día",free2:"Hasta 30 MB / archivo",free3:"Todos los formatos e idiomas",pro1:"Documentos ilimitados",pro2:"Hasta 50 MB / archivo",pro3:"Úsalo en cualquier dispositivo con tu clave",payg1:"Sin suscripción",payg2:"Archivos de hasta 50 MB",payg3:"Los créditos no caducan",popular:"Más popular",upgrade:"Pasar a Pro",buy:"Comprar 10 documentos",f_privacy:"Privacidad",f_terms:"Términos",f_refund:"Reembolsos",f_contact:"Contacto",steps:["Leyendo el diseño…","Extrayendo texto…","Traduciendo…","Reconstruyendo documento…"]},
+    fr:{nav_how:"Comment ça marche",nav_features:"Fonctions",nav_pricing:"Tarifs",nav_signin:"Mon offre",nav_start:"Commencer",pill:"+50 langues · mise en page conservée",h1a:"Traduisez n'importe quel document.",h1b:"Gardez la mise en forme.",sub:"Importez un Word, PowerPoint ou Excel et récupérez le même fichier entièrement traduit, avec polices, tableaux, images et mise en page intacts. Sans ressaisie, sans pages cassées.",drop_h:"Déposez votre document ici",drop_or:"ou",drop_browse:"parcourir les fichiers",drop_size:"jusqu'à 30 Mo",from:"De",to:"Vers",detect:"Détecter la langue",translate:"Traduire le document",supports:"Prend en charge",done_h:"Traduction prête",done_p:"Mise en forme conservée",download:"Télécharger le fichier traduit",feat_eye:"Pourquoi Translyo",feat_h2:"Conçu pour les documents, pas juste le texte",feat_lead:"La plupart des traducteurs sortent du texte brut et cassent la mise en page. Translyo reconstruit le fichier à l'identique.",f1h:"Mise en page conservée",f1p:"Tableaux, colonnes, en-têtes, pieds de page, images et polices restent en place.",f2h:"+50 langues",f2p:"Traduisez entre toutes les paires, avec détection automatique de la langue source.",f3h:"Rapide et privé",f3p:"La plupart des documents sont prêts en une minute environ. Les fichiers sont traduits en mémoire et jamais conservés.",how_eye:"Comment ça marche",how_h2:"Trois étapes. C'est tout.",s1h:"Importez votre fichier",s1p:"Glissez un Word, PowerPoint, Excel ou texte, jusqu'à 30 Mo en gratuit.",s2h:"Choisissez une langue",s2p:"Choisissez la langue cible. La source est détectée automatiquement.",s3h:"Téléchargez",s3p:"Récupérez le fichier traduit au même format, prêt à partager.",price_eye:"Tarifs",price_h2:"Commencez gratuitement. Payez à mesure.",p_free:"Gratuit",p_pro:"Pro",p_payg:"À l'usage",per_mo:"/mois",per_doc:" / 10 docs",free1:"3 documents / jour",free2:"Jusqu'à 30 Mo / fichier",free3:"Tous formats et langues",pro1:"Documents illimités",pro2:"Jusqu'à 50 Mo / fichier",pro3:"Sur tous vos appareils avec votre clé",payg1:"Sans abonnement",payg2:"Fichiers jusqu'à 50 Mo",payg3:"Crédits sans expiration",popular:"Le plus choisi",upgrade:"Passer à Pro",buy:"Acheter 10 documents",f_privacy:"Confidentialité",f_terms:"Conditions",f_refund:"Remboursement",f_contact:"Contact",steps:["Lecture de la mise en page…","Extraction du texte…","Traduction…","Reconstruction du document…"]},
+    de:{nav_how:"So funktioniert's",nav_features:"Funktionen",nav_pricing:"Preise",nav_signin:"Mein Plan",nav_start:"Loslegen",pill:"50+ Sprachen · Layout bleibt erhalten",h1a:"Übersetze jedes Dokument.",h1b:"Formatierung bleibt erhalten.",sub:"Lade eine Word-, PowerPoint- oder Excel-Datei hoch und erhalte dieselbe Datei vollständig übersetzt zurück, mit Schriften, Tabellen, Bildern und Layout. Kein Abtippen, keine kaputten Seiten.",drop_h:"Dokument hier ablegen",drop_or:"oder",drop_browse:"Dateien durchsuchen",drop_size:"bis 30 MB",from:"Von",to:"Nach",detect:"Sprache erkennen",translate:"Dokument übersetzen",supports:"Unterstützt",done_h:"Übersetzung fertig",done_p:"Formatierung erhalten",download:"Übersetzte Datei herunterladen",feat_eye:"Warum Translyo",feat_h2:"Für Dokumente gemacht, nicht nur für Text",feat_lead:"Die meisten Übersetzer geben nur reinen Text aus und zerstören das Layout. Translyo baut die Datei originalgetreu wieder auf.",f1h:"Layout erhalten",f1p:"Tabellen, Spalten, Kopf- und Fußzeilen, Bilder und Schriften bleiben an Ort und Stelle.",f2h:"50+ Sprachen",f2p:"Übersetze zwischen beliebigen Sprachpaaren, mit automatischer Quellsprachenerkennung.",f3h:"Schnell & privat",f3p:"Die meisten Dokumente sind in etwa einer Minute fertig. Dateien werden im Speicher übersetzt und nie gespeichert.",how_eye:"So funktioniert's",how_h2:"Drei Schritte. Mehr nicht.",s1h:"Datei hochladen",s1p:"Zieh eine Word-, PowerPoint-, Excel- oder Textdatei rein, bis 30 MB im Gratis-Plan.",s2h:"Sprache wählen",s2p:"Zielsprache wählen. Die Quelle wird automatisch erkannt.",s3h:"Herunterladen",s3p:"Erhalte die übersetzte Datei im selben Format, bereit zum Teilen.",price_eye:"Preise",price_h2:"Gratis starten. Erst beim Wachsen zahlen.",p_free:"Gratis",p_pro:"Pro",p_payg:"Pay as you go",per_mo:"/Mon.",per_doc:" / 10 Dok.",free1:"3 Dokumente / Tag",free2:"Bis 30 MB / Datei",free3:"Alle Formate & Sprachen",pro1:"Unbegrenzte Dokumente",pro2:"Bis 50 MB / Datei",pro3:"Mit deinem Schlüssel auf jedem Gerät",payg1:"Kein Abo",payg2:"Dateien bis 50 MB",payg3:"Guthaben verfällt nie",popular:"Am beliebtesten",upgrade:"Auf Pro upgraden",buy:"10 Dokumente kaufen",f_privacy:"Datenschutz",f_terms:"AGB",f_refund:"Rückerstattung",f_contact:"Kontakt",steps:["Layout wird gelesen…","Text wird extrahiert…","Übersetzen…","Dokument wird neu aufgebaut…"]},
+    ar:{nav_how:"كيف يعمل",nav_features:"المزايا",nav_pricing:"الأسعار",nav_signin:"خطتي",nav_start:"ابدأ الآن",pill:"أكثر من 50 لغة · مع الحفاظ على التنسيق",h1a:"ترجم أي مستند.",h1b:"مع الحفاظ على التنسيق.",sub:"ارفع ملف Word أو PowerPoint أو Excel واسترجع الملف نفسه مترجمًا بالكامل مع الخطوط والجداول والصور والتخطيط كما هي.",drop_h:"أفلت مستندك هنا",drop_or:"أو",drop_browse:"تصفّح الملفات",drop_size:"حتى 30 ميغابايت",from:"من",to:"إلى",detect:"اكتشاف اللغة",translate:"ترجمة المستند",supports:"يدعم",done_h:"الترجمة جاهزة",done_p:"تم الحفاظ على التنسيق",download:"تنزيل الملف المترجم",feat_eye:"لماذا Translyo",feat_h2:"مصمم للمستندات، لا للنص فقط",feat_lead:"معظم المترجمات تُخرج نصًا عاديًا وتفسد التخطيط. أما Translyo فيعيد بناء الملف كما كان تمامًا.",f1h:"الحفاظ على التخطيط",f1p:"الجداول والأعمدة والرؤوس والتذييلات والصور والخطوط تبقى في أماكنها.",f2h:"أكثر من 50 لغة",f2p:"ترجمة بين أي زوج لغوي مع اكتشاف تلقائي للغة المصدر.",f3h:"سريع وخاص",f3p:"معظم المستندات تجهز خلال دقيقة تقريبًا. تُترجم الملفات في الذاكرة ولا تُخزَّن أبدًا.",how_eye:"كيف يعمل",how_h2:"ثلاث خطوات فقط.",s1h:"ارفع ملفك",s1p:"اسحب ملف Word أو PowerPoint أو Excel أو نص — حتى 30 ميغابايت في الخطة المجانية.",s2h:"اختر اللغة",s2p:"اختر اللغة الهدف. تُكتشف لغة المصدر تلقائيًا.",s3h:"التنزيل",s3p:"احصل على الملف المترجم بنفس الصيغة جاهزًا للمشاركة.",price_eye:"الأسعار",price_h2:"ابدأ مجانًا. ادفع عند التوسّع فقط.",p_free:"مجاني",p_pro:"احترافي",p_payg:"الدفع حسب الاستخدام",per_mo:"/شهر",per_doc:" / 10 مستندات",free1:"3 مستندات / يوم",free2:"حتى 30 ميغابايت / ملف",free3:"كل الصيغ واللغات",pro1:"مستندات غير محدودة",pro2:"حتى 50 ميغابايت / ملف",pro3:"استخدمه على أي جهاز بمفتاحك",payg1:"دون اشتراك",payg2:"ملفات حتى 50 ميغابايت",payg3:"الرصيد لا ينتهي",popular:"الأكثر شيوعًا",upgrade:"الترقية إلى الاحترافي",buy:"شراء 10 مستندات",f_privacy:"الخصوصية",f_terms:"الشروط",f_refund:"سياسة الاسترداد",f_contact:"اتصل بنا",steps:["قراءة التخطيط…","استخراج النص…","جارٍ الترجمة…","إعادة بناء المستند…"]}
   };
 
   let curSteps=I18N.en.steps;
   function applyLang(code){
-    const d=I18N[code]||I18N.en;curSteps=d.steps;
+    const d=Object.assign({},I18N.en,I18N[code]||{});curSteps=d.steps;window.T=d;
     document.documentElement.lang=code;
     document.documentElement.dir = code==="ar" ? "rtl" : "ltr";
     document.querySelectorAll("[data-i18n]").forEach(el=>{
@@ -385,16 +433,17 @@
     try{
       const lic=(function(){try{return localStorage.getItem('license')||''}catch(e){return ''}})();
       const r=await fetch(API_BASE+'/api/translate',{method:'POST',headers:{'x-filename':encodeURIComponent(currentFile.name),'x-target':encodeURIComponent($('to').value),'x-source':encodeURIComponent($('from').value),'x-license':lic},body:currentFile});
-      if(!r.ok){let m='Translation failed';try{m=(await r.json()).error||m}catch(e){}throw new Error(m)}
+      if(!r.ok){let m='Translation failed',c='';try{const j=await r.json();m=j.error||m;c=j.code||''}catch(e){}const er=new Error(m);er.code=c;throw er}
       outBlob=await r.blob();
       const cd=r.headers.get('Content-Disposition')||'';const mm=cd.match(/filename\*?=(?:UTF-8'')?"?([^";]+)/i);
       outName=mm?decodeURIComponent(mm[1]):currentFile.name.replace(/\.[^.]+$/,'')+'-translated';
       clearInterval(t);bar.style.width='100%';
-      setTimeout(()=>{$('prog').classList.add('hidden');$('dlang').textContent=$('to').value;$('done').classList.remove('hidden')},300);
+      setTimeout(()=>{$('prog').classList.add('hidden');$('dlang').textContent=$('to').options[$('to').selectedIndex].text;$('done').classList.remove('hidden')},300);
     }catch(e){
       clearInterval(t);$('prog').classList.add('hidden');document.querySelector('.controls').classList.remove('hidden');$('go').parentElement.classList.remove('hidden');$('filerow').classList.remove('hidden');
-      alert(e.message||'Translation failed');
+      if(e.code==='QUOTA'){openModal('m-up')}else{alert(e.message||'Translation failed')}
     }
+    if(window.refreshPlan)refreshPlan();
   });
   $('dl').addEventListener('click',()=>{
     if(outBlob){const u=URL.createObjectURL(outBlob);const a=document.createElement('a');a.href=u;a.download=outName;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000)}
@@ -402,32 +451,79 @@
 </script>
 <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 <script>
-  /* ===== PADDLE CONFIG — fill these after your Paddle account is approved =====
-     PADDLE_TOKEN      : Paddle > Developer Tools > Authentication > client-side token
-     PADDLE_ENV        : "production" for live, "sandbox" for testing
-     PADDLE_PRO_PRICE  : Price ID of the Pro plan (starts with "pri_")
-     PADDLE_PAYG_PRICE : Price ID of the pay-as-you-go product (starts with "pri_")
-     Until these are filled, the buttons show a friendly "coming soon" message. */
-  const PADDLE_TOKEN = "";
-  const PADDLE_ENV = "production";
-  const PADDLE_PRO_PRICE = "";
-  const PADDLE_PAYG_PRICE = "";
+  /* Languages (value = English name sent to the translator, text = native name) */
+  (function(){
+    const L=[["English","English"],["Chinese (Simplified)","简体中文"],["Chinese (Traditional)","繁體中文"],["Japanese","日本語"],["Korean","한국어"],["Spanish","Español"],["French","Français"],["German","Deutsch"],["Portuguese","Português"],["Russian","Русский"],["Arabic","العربية"],["Italian","Italiano"],["Dutch","Nederlands"],["Polish","Polski"],["Turkish","Türkçe"],["Vietnamese","Tiếng Việt"],["Thai","ไทย"],["Indonesian","Bahasa Indonesia"],["Malay","Bahasa Melayu"],["Filipino","Filipino"],["Hindi","हिन्दी"],["Bengali","বাংলা"],["Urdu","اردو"],["Persian","فارسی"],["Hebrew","עברית"],["Greek","Ελληνικά"],["Czech","Čeština"],["Slovak","Slovenčina"],["Hungarian","Magyar"],["Romanian","Română"],["Bulgarian","Български"],["Ukrainian","Українська"],["Croatian","Hrvatski"],["Serbian","Srpski"],["Slovenian","Slovenščina"],["Swedish","Svenska"],["Norwegian","Norsk"],["Danish","Dansk"],["Finnish","Suomi"],["Estonian","Eesti"],["Latvian","Latviešu"],["Lithuanian","Lietuvių"],["Catalan","Català"],["Swahili","Kiswahili"],["Tamil","தமிழ்"],["Telugu","తెలుగు"],["Marathi","मराठी"],["Gujarati","ગુજરાતી"],["Punjabi","ਪੰਜਾਬੀ"],["Afrikaans","Afrikaans"],["Kazakh","Қазақ"],["Mongolian","Монгол"],["Georgian","ქართული"],["Armenian","Հայերեն"],["Uzbek","Oʻzbek"],["Khmer","ខ្មែរ"]];
+    const from=document.getElementById('from'),to=document.getElementById('to');
+    L.forEach(([v,t])=>{from.add(new Option(t,v));to.add(new Option(t,v))});
+    const ui=(document.documentElement.lang||'en');
+    const guess={"zh-TW":"English",ja:"English",ko:"English"}[ui]||"English";
+    to.value=guess;
+  })();
+
+  /* ===== Plan, license key and Paddle checkout =====
+     Settings come from /api/config (Cloudflare Pages environment variables):
+     PADDLE_CLIENT_TOKEN, PADDLE_ENV, PADDLE_PRICE_PRO, PADDLE_PRICE_PACK, PACK_SIZE */
+  const tr=(k,n)=>((window.T&&T[k])||k).replace('{n}',n);
+  function openModal(id){document.getElementById(id).classList.remove('hidden')}
+  function closeModals(){document.querySelectorAll('.modal-bg').forEach(m=>m.classList.add('hidden'))}
+  document.querySelectorAll('.js-close').forEach(b=>b.addEventListener('click',closeModals));
+  document.querySelectorAll('.modal-bg').forEach(m=>m.addEventListener('click',e=>{if(e.target===m)closeModals()}));
 
   function licenseId(){
     let l=null; try{l=localStorage.getItem('license')}catch(e){}
     if(!l){ l=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():('lic-'+Date.now()+'-'+Math.random().toString(16).slice(2)); try{localStorage.setItem('license',l)}catch(e){} }
     return l;
   }
-  if(PADDLE_TOKEN && window.Paddle){
-    try{ Paddle.Environment.set(PADDLE_ENV); Paddle.Initialize({ token: PADDLE_TOKEN }); }catch(e){}
+  async function refreshPlan(){
+    try{
+      const r=await fetch('/api/license',{headers:{'x-license':licenseId()}});const j=await r.json();
+      const st=document.getElementById('lic-status');
+      st.textContent=j.plan==='pro'?tr('lic_pro'):j.plan==='credits'?tr('lic_credits',j.credits):tr('lic_free',j.freeLeftToday);
+      return j;
+    }catch(e){return null}
   }
-  function openCheckout(price){
-    if(!PADDLE_TOKEN || !price || !window.Paddle){ alert('Checkout is being set up — please check back soon.'); return; }
-    try{ Paddle.Checkout.open({ items:[{ priceId: price, quantity: 1 }], customData:{ license: licenseId() } }); }
-    catch(e){ alert('Could not open checkout. Please try again.'); }
+  window.refreshPlan=refreshPlan;
+  function showPlan(){document.getElementById('lic-key').textContent=licenseId();document.getElementById('lic-input').value='';refreshPlan();openModal('m-lic')}
+  document.getElementById('btn-signin').addEventListener('click',showPlan);
+  document.getElementById('lic-save').addEventListener('click',()=>{
+    const v=document.getElementById('lic-input').value.trim();
+    if(/^[A-Za-z0-9-]{8,80}$/.test(v)){try{localStorage.setItem('license',v)}catch(e){}document.getElementById('lic-key').textContent=v;refreshPlan()}
+  });
+  const toTool=()=>{document.querySelector('.tool').scrollIntoView({behavior:'smooth',block:'center'})};
+  document.getElementById('btn-start').addEventListener('click',toTool);
+  document.querySelectorAll('.js-start').forEach(b=>b.addEventListener('click',toTool));
+
+  let CFG=null;
+  const cfgReady=fetch('/api/config').then(r=>r.json()).then(c=>{
+    CFG=c;
+    if(c.paddle&&c.paddle.clientToken&&window.Paddle){
+      try{
+        Paddle.Environment.set(c.paddle.environment||'production');
+        Paddle.Initialize({token:c.paddle.clientToken,eventCallback:function(ev){
+          if(ev&&ev.name==='checkout.completed'){
+            setTimeout(()=>{try{Paddle.Checkout.close()}catch(e){}closeModals();showPlan();
+              const st=document.getElementById('lic-status');st.textContent=tr('thanks');
+              let n=0;const poll=setInterval(async()=>{const j=await refreshPlan();if((j&&j.plan!=='free')||++n>15)clearInterval(poll)},2000);
+            },1500);
+          }
+        }});
+      }catch(e){}
+    }
+  }).catch(()=>{});
+  async function openCheckout(kind){
+    await cfgReady;
+    const price=CFG&&CFG.paddle?(kind==='pro'?CFG.paddle.proPrice:CFG.paddle.packPrice):'';
+    if(!CFG||!CFG.paddle.clientToken||!price||!window.Paddle){alert(tr('soon'));return}
+    try{Paddle.Checkout.open({items:[{priceId:price,quantity:1}],customData:{license:licenseId()},settings:{displayMode:'overlay'}})}
+    catch(e){alert('Could not open checkout. Please try again.')}
   }
-  var _pro=document.getElementById('btn-pro'); if(_pro) _pro.addEventListener('click',function(){openCheckout(PADDLE_PRO_PRICE)});
-  var _payg=document.getElementById('btn-payg'); if(_payg) _payg.addEventListener('click',function(){openCheckout(PADDLE_PAYG_PRICE)});
+  document.getElementById('btn-pro').addEventListener('click',()=>openCheckout('pro'));
+  document.getElementById('btn-payg').addEventListener('click',()=>openCheckout('pack'));
+  document.querySelectorAll('.js-pro').forEach(b=>b.addEventListener('click',()=>{closeModals();openCheckout('pro')}));
+  document.querySelectorAll('.js-pack').forEach(b=>b.addEventListener('click',()=>{closeModals();openCheckout('pack')}));
+  // ensure every visitor has a license key before their first upload
+  licenseId();
 </script>
 </body>
 </html>
