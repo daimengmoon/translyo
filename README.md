@@ -49,7 +49,9 @@ package.json                 ← lists fflate (bundled by Cloudflare at build)
 ## Deploy — all on Cloudflare
 1. Push to GitHub → Cloudflare Pages (Framework preset: None, build command `npm install`, output `/`).
 2. Create a KV namespace, bind it to the project as `KV`.
-3. Add variables: `ARK_API_KEY` (Secret), `ARK_MODEL`, `PADDLE_WEBHOOK_SECRET` (Secret).
+3. Add variables (full list in `.env.example`): `ARK_API_KEY` (Secret), `ARK_MODEL`,
+   `PADDLE_ENV`, `PADDLE_CLIENT_TOKEN`, `PADDLE_WEBHOOK_SECRET` (Secret),
+   `PADDLE_PRICE_PRO`, `PADDLE_PRICE_PACK`, optional `PACK_SIZE`.
 4. Add the custom domain `translyo.com` (DNS auto-created since the domain is on Cloudflare).
 
 ## Paddle setup (after your Paddle seller account is approved)
