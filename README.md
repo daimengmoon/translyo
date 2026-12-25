@@ -37,6 +37,8 @@ Editing the page in the browser cannot grant free or paid translations.
 index.html  privacy.html  terms.html  refund.html   ← static frontend
 blog/                                               ← SEO blog posts
 favicon.svg / favicon.png / apple-touch-icon.png    ← site icons
+404.html                     ← served with status 404 for unknown addresses (keep it: without it Pages returns the home page with 200)
+functions/_middleware.js     ← redirects www.translyo.com to translyo.com (except /api/)
 functions/api/translate.js   ← main endpoint
 functions/api/webhook.js     ← Paddle webhook
 functions/_lib/engine.js     ← Ark call + docx/pptx/xlsx/txt rebuild
